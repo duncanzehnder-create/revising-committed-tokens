@@ -1,0 +1,4 @@
+# The FMLM+ code and its pinned versions (see third_party/posterior-refinement/requirements.txt);
+# install flash-attn separately for your GPU, as that file explains.
+-r third_party/posterior-refinement/requirements.txt
+pytest

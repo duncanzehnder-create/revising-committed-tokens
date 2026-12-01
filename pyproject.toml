@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prr"
+version = "0.1.0"
+description = "PRR (probe, rank, re-solve): inference-time revision of committed tokens for flow-map language models"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+
+[tool.setuptools]
+packages = ["prr"]
