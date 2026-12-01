@@ -1,17 +1,17 @@
 # Revising Committed Tokens: Inference-Time Scaling for Flow Map Language Models
 
-Code for **PRR (probe, rank, re-solve)**, an inference-time revision loop for flow-map language models (FMLM+).
+Code for **PRR (Probe-Reopen-Resolve)**, an inference-time revision loop for flow-map language models (FMLM+).
 
 FMLM+ writes a sequence in a few rounds and commits tokens permanently, so an early mistake stays. PRR starts from a
 finished FMLM+ draft and runs cycles. Each cycle:
 
 1. **Probe.** Score every committed token by how surprised the model is to see it when its block is hidden.
-2. **Rank.** Add a repetition term and pick the highest-scoring positions.
-3. **Re-solve.** Regenerate those positions jointly in a few flow steps, with the rest of the text held fixed.
+2. **Reopen.** Add a repetition term and pick the highest-scoring positions.
+3. **Resolve.** Regenerate those positions jointly in a few flow steps, with the rest of the text held fixed.
 
 More cycles keep improving the text, so revision compute becomes an extra scaling axis beyond the native sampler. On
-OpenWebText, generative perplexity falls from about 67 for the draft to 14.2 at 512 model calls (48 samples), and to
-10.6 at 4,096 calls on the 8 samples used to tune the method, while entropy stays near the draft's.
+OpenWebText, generative perplexity falls from 65.6 for the draft to 19.8 at 256 function evaluations and 14.2 at 512 (48 samples),
+and to 10.6 at 4,096 on the 8 samples used to tune the method, at slightly higher entropy than the draft's.
 
 ## Setup
 

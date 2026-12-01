@@ -1,4 +1,4 @@
-"""Probe, rank, re-solve (PRR): revising committed tokens of a finished FMLM+ draft.
+"""Probe-Reopen-Resolve (PRR): revising committed tokens of a finished FMLM+ draft.
 
 Each cycle:
 1. **Probe.** The positions the loop works on are ordered by the round in which they were committed (ties broken by a
@@ -7,9 +7,9 @@ Each cycle:
    surprisal ``u = -log p(current token)`` of its current token. With ``probe_every = 2`` the probe runs on odd cycles;
    on even cycles the positions re-solved in the previous cycle are rescored from that re-solve's first flow step
    (no extra call) and every other position keeps its score.
-2. **Rank.** ``e = u + lam * (1 + log n)``, where ``n`` counts the token's copies in the canvas (specials excluded).
+2. **Reopen.** ``e = u + lam * (1 + log n)``, where ``n`` counts the token's copies in the canvas (specials excluded).
    The ``budget`` highest-scoring eligible positions are reopened (ties to the lower position).
-3. **Re-solve.** The reopened set is noised and re-solved jointly in ``resolve_steps`` flow steps, with every other
+3. **Resolve.** The reopened set is noised and re-solved jointly in ``resolve_steps`` flow steps, with every other
    position held clean; every reopened position is committed with its argmax token.
 
 A cycle costs ``ceil(|region| / block)`` calls on probe cycles plus ``resolve_steps``; with L = 1,024, block = 128 and

@@ -1,4 +1,4 @@
-"""Probe, rank, re-solve (PRR): inference-time revision of committed tokens for flow-map language models (FMLM+)."""
+"""Probe-Reopen-Resolve (PRR): inference-time revision of committed tokens for flow-map language models (FMLM+)."""
 from .loop import PRR, Keys, PRRConfig, blocks, count_term, select
 from .model import exact_attention, load_model
 from .rng import RowNoise, keyed, shared_noise
